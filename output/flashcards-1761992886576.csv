@@ -1,0 +1,15 @@
+"Front","Back","Type","Study Tip"
+"What is Here?","Some tips you should consider when structuring state","definition","Focus on understanding the core meaning and key characteristics."
+"What is When the state?","Structured in a way that several pieces of state may contradict and “disagree” with each other, you leave room for mista","definition","Focus on understanding the core meaning and key characteristics."
+"What is When the same data?","Duplicated between multiple state variables, or within nested objects, it is difficult to keep them in sync","definition","Focus on understanding the core meaning and key characteristics."
+"What does this mean: here hotel?","Here is a hotel feedback form with isSending and isSent state variables:.","concept","Try to explain this concept in your own words."
+"How would you explain when write?","When you write a component that holds some state, you’ll have to make choices about how many state variables to use and what the shape of their dat...","concept","Try to explain this concept in your own words."
+"What does this mean: while possible?","While it’s possible to write correct programs even with a suboptimal state structure, there are a few principles that can guide you to make better ...","concept","Try to explain this concept in your own words."
+"What are the key actionable steps from this content?","1. Consider: when to use a single vs multiple state variables what to avoid when organizing state...
+2. Consider: const [x, setx] = usestate(0);const [y, sety] = usestate(0); or this
+3. Consider: for example, you can’t do setposition({ x: 100 }) in the above example because it would...
+4. Here are some tips you should consider when structuring state
+5. You will learn when to use a single","step-by-step","Review each step and consider how you can apply it practically."
+"What is Deeply hierarchical state?","Not very convenient to update","definition","Focus on understanding the core meaning and key characteristics."
+"What is Pitfallif your state variable?","An object, remember that you can’t update only one field in it without explicitly copying the other fields","definition","Focus on understanding the core meaning and key characteristics."
+"What is The goal behind these principles?","To make state easy to update without introducing mistakes","definition","Focus on understanding the core meaning and key characteristics."

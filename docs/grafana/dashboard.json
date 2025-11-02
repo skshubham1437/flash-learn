@@ -1,0 +1,89 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "Minimal Grafana dashboard for Flash-Learn metrics (Prometheus)",
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Processing Time (seconds)",
+      "id": 1,
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.5, sum(rate(flashlearn_processing_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p50",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(flashlearn_processing_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p95",
+          "refId": "B"
+        }
+      ],
+      "yaxes": [
+        { "format": "s", "label": "seconds", "logBase": 1, "min": 0, "max": null },
+        { "format": "short", "label": null }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "LLM Request Duration (seconds)",
+      "id": 2,
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.5, sum(rate(flashlearn_llm_request_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p50",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(flashlearn_llm_request_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p95",
+          "refId": "B"
+        }
+      ],
+      "yaxes": [
+        { "format": "s", "label": "seconds", "logBase": 1, "min": 0, "max": null },
+        { "format": "short", "label": null }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Flashcards Generated (total)",
+      "id": 3,
+      "targets": [
+        { "expr": "increase(flashlearn_flashcards_generated_total[1h])", "refId": "A" }
+      ],
+      "format": "none",
+      "valueName": "current"
+    },
+    {
+      "type": "graph",
+      "title": "Cache Hits vs Misses (rate)",
+      "id": 4,
+      "targets": [
+        { "expr": "rate(flashlearn_cache_hits_total[5m])", "legendFormat": "hits", "refId": "A" },
+        { "expr": "rate(flashlearn_cache_misses_total[5m])", "legendFormat": "misses", "refId": "B" }
+      ],
+      "yaxes": [
+        { "format": "ops", "label": "ops/sec", "logBase": 1, "min": 0, "max": null },
+        { "format": "short", "label": null }
+      ]
+    }
+  ],
+  "schemaVersion": 16,
+  "style": "dark",
+  "tags": ["flashlearn"],
+  "templating": { "list": [] },
+  "time": { "from": "now-6h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Flash-Learn Metrics",
+  "uid": "flashlearn-metrics",
+  "version": 1
+}
+
